@@ -50,25 +50,13 @@ jobs:
           from: "GitHub Actions CI <${{ secrets.MAIL_USERNAME }}>"
           body: |
             CI Pipeline Status: ${{ job.status }}
-            Repository: ${{ github.repository }}
-            Target Branch: ${{ github.ref_name }}
+            Repository: ${{ github.repository }} (${{ github.ref_name }})
 
-            === Push Details ===
-            Pushed By: ${{ github.actor }} (${{ github.event.pusher.email }})
-            Compare Changes (Diff): ${{ github.event.compare }}
-            Before SHA: ${{ github.event.before }}
-            After SHA: ${{ github.event.after }}
-            Total Commits in Push: ${{ join(github.event.commits.*.id, ', ') }}
-
-            === Latest Head Commit Details ===
-            Commit SHA: ${{ github.sha }}
+            === Commit Details ===
+            Pushed By: ${{ github.actor }}
             Commit Message: ${{ github.event.head_commit.message }}
-            Author: ${{ github.event.head_commit.author.name }} <${{ github.event.head_commit.author.email }}>
-            Timestamp: ${{ github.event.head_commit.timestamp }}
-            Added Files: ${{ join(github.event.head_commit.added, ', ') }}
-            Modified Files: ${{ join(github.event.head_commit.modified, ', ') }}
-            Removed Files: ${{ join(github.event.head_commit.removed, ', ') }}
-            Direct Commit URL: ${{ github.event.head_commit.url }}
+            Commit URL: ${{ github.event.head_commit.url }}
+            Compare Changes: ${{ github.event.compare }}
 
             === Pipeline Run ===
             Workflow: ${{ github.workflow }} (Run #${{ github.run_number }})
