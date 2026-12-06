@@ -49,6 +49,8 @@ jobs:
           to: ${{ secrets.MAIL_USERNAME }}
           from: "GitHub Actions CI <${{ secrets.MAIL_USERNAME }}>"
           body: |
+            THIS IS AN AUTOMATIC MESSAGE SENT BY THE PIPELINE.
+            
             CI Pipeline Status: ${{ job.status }}
             Repository: ${{ github.repository }} (${{ github.ref_name }})
 
@@ -57,7 +59,3 @@ jobs:
             Commit Message: ${{ github.event.head_commit.message }}
             Commit URL: ${{ github.event.head_commit.url }}
             Compare Changes: ${{ github.event.compare }}
-
-            === Pipeline Run ===
-            Workflow: ${{ github.workflow }} (Run #${{ github.run_number }})
-            Logs URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
