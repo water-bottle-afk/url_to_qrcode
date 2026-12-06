@@ -1,2 +1,2 @@
 ﻿# url to qrcode
-usage: python qr_generator.py <path> <url>
+# usage: python qr_generator.py path url
